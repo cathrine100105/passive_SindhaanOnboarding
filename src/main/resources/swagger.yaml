@@ -1,0 +1,53 @@
+openapi: 3.0.0
+info:
+  title: sindhaan Company Onboard Employee
+  version: 1.0.0
+paths:
+  /onboard:
+    post:
+      summary: create a onboarding Employee
+      operationId: onboardId
+      requestBody:
+        required: true
+        description: create a onboarding Employee
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OnboardDTO'
+      responses:
+        '201':
+          description: created Successfully
+
+    get:
+      summary: get all onboard employee
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OnboardDTO'
+
+components:
+  schemas:
+    OnboardDTO:
+      type: object
+      properties:
+        onboardId:
+          type: integer
+        employeeName:
+          type: string
+        qualification:
+          type: string
+        skills:
+          type: string
+        phoneNumber:
+          type: integer
+        interviewerName:
+          type: string
+        status:
+          type: boolean
+
+
